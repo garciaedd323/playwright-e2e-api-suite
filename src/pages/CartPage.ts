@@ -24,4 +24,8 @@ export class CartPage {
   async names(): Promise<string[]> {
     return this.itemNames.allTextContents();
   }
+
+  async checkout(): Promise<void> {
+    await this.checkoutButton.click();
+  }
 }
