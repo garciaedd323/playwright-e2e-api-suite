@@ -18,8 +18,13 @@ export default defineConfig({
     video: 'retain-on-failure',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    { name: 'chromium', testDir: './tests/e2e', use: { ...devices['Desktop Chrome'] } },
+    { name: 'firefox', testDir: './tests/e2e', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', testDir: './tests/e2e', use: { ...devices['Desktop Safari'] } },
+    {
+      name: 'api',
+      testDir: './tests/api',
+      use: { baseURL: process.env.API_BASE_URL ?? 'https://restful-booker.herokuapp.com' },
+    },
   ],
 });
