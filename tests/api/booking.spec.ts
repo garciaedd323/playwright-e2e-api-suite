@@ -1,5 +1,5 @@
 import { test, expect } from '../../src/fixtures/api';
-import { NEW_BOOKING, UPDATE_BOOKING } from '../../test-data/booking';
+import { NEW_BOOKING, NEW_BOOKING_TWO, UPDATE_BOOKING } from '../../test-data/booking';
 
 test.describe('Booking API', () => {
   test('create a booking @smoke', async ({ request }) => {
@@ -26,5 +26,22 @@ test.describe('Booking API', () => {
     const bodyPut = await responsePut.json();
 
     expect(bodyPut).toEqual(UPDATE_BOOKING);
+  });
+
+  test('delete a booking @regression', async ({ request, authToken }) => {
+    const response = await request.post('/booking', { data: NEW_BOOKING_TWO });
+    expect(response.status()).toBe(200);
+    const body = await response.json();
+    const bookingId = body.bookingid;
+
+    const responseDelete = await request.delete(`/booking/${bookingId}`, {
+      headers: { Cookie: `token=${authToken}` },
+    });
+
+    // Restful-Booker returns 201 on DELETE instead of 200/204
+    expect(responseDelete.status()).toBe(201);
+
+    const responseGet = await request.get(`/booking/${bookingId}`);
+    expect(responseGet.status()).toBe(404);
   });
 });
