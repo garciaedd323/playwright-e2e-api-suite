@@ -1,0 +1,29 @@
+import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+// QuickPizza is Grafana's public demo app, made for practicing k6.
+const BASE_URL = 'https://quickpizza.grafana.com';
+
+export const options = {
+  stages: [
+    { duration: '30s', target: 10 },
+    { duration: '1m', target: 10 },
+    { duration: '30s', target: 0 },
+  ],
+  thresholds: {
+    http_req_duration: ['p(95)<800'],
+    checks: ['rate>0.99'],
+    http_req_failed: ['rate<0.01'],
+  },
+};
+
+export default function () {
+  const res = http.get(`${BASE_URL}/api/quotes`);
+
+  check(res, {
+    'status is 200': (r) => r.status === 200,
+    'has quotes': (r) => r.body.includes('quotes'),
+  });
+
+  sleep(1);
+}

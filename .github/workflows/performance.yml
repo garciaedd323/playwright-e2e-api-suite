@@ -14,5 +14,8 @@ jobs:
       - name: Install k6
         uses: grafana/setup-k6-action@v1
 
-      - name: Run tests
+      - name: Run smoke test
         run: k6 run performance/smoke.js
+
+      - name: Run load test
+        run: k6 run performance/load.js
