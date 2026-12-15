@@ -19,3 +19,6 @@ jobs:
 
       - name: Run load test
         run: k6 run performance/load.js
+
+      - name: Run pizza flow test
+        run: k6 run performance/pizza-flow.js
