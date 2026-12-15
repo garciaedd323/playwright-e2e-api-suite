@@ -9,6 +9,8 @@ export const options = {
     http_req_duration: ['p(95)<800'],
     checks: ['rate>0.99'],
     http_req_failed: ['rate<0.01'],
+    'http_req_duration{group:::recommend pizza}': ['p(95)<500'],
+    'http_req_duration{group:::get quotes}': ['p(95)<200'],
   },
 };
 
